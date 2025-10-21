@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neuro Headphone Control</title>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Style+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap');
+
+:root{
+  --main-font:"Roboto",sans-serif;
+  --another-font:"Style Script",cursive;
+  --text-font:"Raleway",sans-serif;
+  --green:#239b7e;
+}
+
+/* Base styles */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:var(--text-font);
+  background:linear-gradient(to bottom, pink, lightblue, lightyellow, lightgreen, lavender);
+  color:#000;
+  scroll-behavior:smooth;
+  transition: background 1s ease;
+}
+
+/* Navbar */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:#fff;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{font-family:var(--main-font);font-size:24px;color:var(--green);}
+.fa-bars{color:var(--green);font-size:30px;}
+
+/* Sections */
+header,.page-section{
+  min-height:90vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  place-items:center;
+  padding:0 20px;
+  transition:background 0.8s ease-in-out;
+}
+
+/* Background colors for each section */
+header{background:pink;}
+.page-section:nth-of-type(2){background:lightblue;}
+.page-section:nth-of-type(3){background:lightyellow;}
+.page-section:nth-of-type(4){background:lightgreen;}
+.page-section:nth-of-type(5){background:lavender;}
+.page-section:nth-of-type(6){background:#ffe4f3;} /* QR code page soft pink */
+
+/* Text styling */
+.cocktail{
+  color:gray;
+  font-size:48px;
+  font-family:var(--another-font);
+  line-height:48px;
+}
+.hoodies{
+  font-family:var(--main-font);
+  font-size:45px;
+  margin-bottom:15px;
+}
+.paragraph{
+  font-family:var(--text-font);
+  max-width:500px;
+  line-height:28px;
+}
+.b-container{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+/* Buttons */
+.button{
+  outline:none;
+  padding:10px 18px;
+  font-size:18px;
+  font-family:var(--main-font);
+  cursor:pointer;
+  transition:all .3s;
+  border-radius:6px;
+}
+.shop{
+  color:#fff;
+  background:var(--green);
+  border:2px solid transparent;
+}
+.shop:hover{
+  background:transparent;
+  border:2px solid var(--green);
+  color:var(--green);
+}
+.off{
+  color:var(--green);
+  background:transparent;
+  border:2px solid var(--green);
+}
+.off:hover{
+  background:var(--green);
+  color:#fff;
+}
+
+/* Images */
+.main-img{
+  height:350px;width:350px;border-radius:50%;
+  box-shadow:2px 9px 3px 2px #bcbaba;
+}
+
+/* Modals */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:1000;
+  left:0;top:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+}
+.modal-content{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 0 10px gray;
+}
+.modal h3{margin-bottom:10px;}
+.modal p{margin:10px 0 20px;}
+.modal button{
+  margin:5px;
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-family:var(--main-font);
+  font-size:16px;
+}
+#yesBtn,#incBtn,#activateYes,#onBtn{background:var(--green);color:#fff;}
+#noBtn,#decBtn,#activateNo,#offBtn{background:gray;color:#fff;}
+
+/* QR Page */
+.qr-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.qr-box img{
+  width:220px;
+  height:220px;
+  margin-top:20px;
+  border:4px solid #239b7e;
+  border-radius:20px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  header,.page-section{
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:25px;
+  }
+  .main-img{height:280px;width:280px;}
+}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2 class="logo">Neuro Headphone Control</h2>
+    <i class="fa fa-bars"></i>
+  </nav>
+
+  <!-- PAGE 1 -->
+  <header>
+    <section>
+      <h1 class="cocktail">Controlling</h1>
+      <h2 class="hoodies">The Neuro Headphone</h2>
+      <p class="paragraph">This site is for controlling the intelligent AI neuro headphone. We can control many features from this site.</p>
+      <div class="b-container">
+        <button class="button shop" id="learnBtn">Learn More</button>
+      </div>
+    </section>
+    <section>
+      <img src="./images/head.jpg" alt="Neuro Headphone" class="main-img">
+    </section>
+  </header>
+
+  <!-- PAGE 2 -->
+  <section class="page-section">
+    <section>
+      <img src="./images/unnamed.png" alt="Battery" class="main-img">
+    </section>
+    <section>
+      <h1 class="cocktail">Battery</h1>
+      <h2 class="hoodies">Status & Control</h2>
+      <p class="paragraph">This headphone has wireless charging. You can turn it on using this site and you can view the battery percentage too from here.</p>
+      <div class="b-container">
+        <button class="button shop" id="chargeBtn">Charging</button>
+        <button class="button off" id="batteryBtn">Battery %</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page-section">
+    <section>
+      <h1 class="cocktail">Radiation</h1>
+      <h2 class="hoodies">Intensity</h2>
+      <p class="paragraph">This is for controlling the intensity of the radiation. Through this website we can increase or decrease the radiation intensity.</p>
+      <div class="b-container">
+        <button class="button shop" id="radiationBtn">Radiation Intensity</button>
+      </div>
+    </section>
+    <section>
+      <img src="./images/hgy.png" alt="Radiation Control" class="main-img">
+    </section>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page-section">
+    <section>
+      <img src="./images/energy.webp" alt="Pulse Activation" class="main-img">
+    </section>
+    <section>
+      <h1 class="cocktail">Pulse</h1>
+      <h2 class="hoodies">Activation</h2>
+      <p class="paragraph">Pulse activation is for proper management of energy and for energy efficiency. We can activate it using this site.</p>
+      <div class="b-container">
+        <button class="button shop" id="pulseBtn">Activation</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page-section">
+    <section>
+      <h1 class="cocktail">Safety</h1>
+      <h2 class="hoodies">Cycle</h2>
+      <p class="paragraph">This is for the safety and long lasting of the headphone. This will enable us to automatically turn it off after few minutes of exposure.</p>
+      <div class="b-container">
+        <button class="button shop" id="safetyBtn">Auto On/Off</button>
+      </div>
+    </section>
+    <section>
+      <img src="./images/htg.png" alt="Safety Cycle" class="main-img">
+    </section>
+  </section>
+
+  <!-- PAGE 6: QR Code -->
+  <section class="page-section qr-box">
+    <div>
+      <h1 class="cocktail">Access</h1>
+      <h2 class="hoodies">This Website</h2>
+      <p class="paragraph">Scan the QR code below to visit this website directly on your device.</p>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://neuro-headphone-control.example.com" alt="QR Code">
+    </div>
+  </section>
+
+  <!-- MODALS -->
+  <div class="modal" id="modalCharge">
+    <div class="modal-content">
+      <h3>Charging</h3>
+      <p>Do you want to charge the headset?</p>
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modalBattery">
+    <div class="modal-content">
+      <h3>Battery Percentage</h3>
+      <p>Do you want to see the percentage?</p>
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modalRadiation">
+    <div class="modal-content">
+      <h3>Radiation Intensity</h3>
+      <p>Do you want to increase or decrease?</p>
+      <button id="incBtn">Increase</button>
+      <button id="decBtn">Decrease</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modalPulse">
+    <div class="modal-content">
+      <h3>Activation</h3>
+      <p>Do you want to activate this?</p>
+      <button id="activateYes">Yes</button>
+      <button id="activateNo">No</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modalSafety">
+    <div class="modal-content">
+      <h3>Auto On/Off</h3>
+      <p>Do you want to turn it on or off?</p>
+      <button id="onBtn">On</button>
+      <button id="offBtn">Off</button>
+    </div>
+  </div>
+
+  <script>
+    const chargeBtn=document.getElementById('chargeBtn');
+    const batteryBtn=document.getElementById('batteryBtn');
+    const radiationBtn=document.getElementById('radiationBtn');
+    const pulseBtn=document.getElementById('pulseBtn');
+    const safetyBtn=document.getElementById('safetyBtn');
+    const learnBtn=document.getElementById('learnBtn');
+
+    const modalCharge=document.getElementById('modalCharge');
+    const modalBattery=document.getElementById('modalBattery');
+    const modalRadiation=document.getElementById('modalRadiation');
+    const modalPulse=document.getElementById('modalPulse');
+    const modalSafety=document.getElementById('modalSafety');
+    const modals=[modalCharge,modalBattery,modalRadiation,modalPulse,modalSafety];
+
+    chargeBtn.onclick=()=>modalCharge.style.display='flex';
+    batteryBtn.onclick=()=>modalBattery.style.display='flex';
+    radiationBtn.onclick=()=>modalRadiation.style.display='flex';
+    pulseBtn.onclick=()=>modalPulse.style.display='flex';
+    safetyBtn.onclick=()=>modalSafety.style.display='flex';
+    learnBtn.onclick=()=>alert("Learn more about the Neuro Headphone features here!");
+
+    window.onclick=(e)=>{
+      modals.forEach(m=>{
+        if(e.target===m)m.style.display='none';
+      });
+    };
+
+    document.querySelectorAll('#yesBtn,#noBtn,#incBtn,#decBtn,#activateYes,#activateNo,#onBtn,#offBtn')
+      .forEach(btn=>{
+        btn.onclick=()=>{
+          alert(`You clicked "${btn.textContent}"`);
+          modals.forEach(m=>m.style.display='none');
+        };
+      });
+  </script>
+</body>
+</html>
